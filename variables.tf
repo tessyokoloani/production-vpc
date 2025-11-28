@@ -29,7 +29,28 @@ variable "availability_zone" {
 }
 
 variable "name_prefix" {
-  description = "Name prefix for resources"
+  description = "Prefix for resource names"
   type        = string
   default     = "recreated-vpc"
 }
+
+variable "admin_ip" {
+  type        = string
+  description = "Your public IP for SSH (CIDR will be /32). Example: 1.2.3.4"
+}
+
+variable "key_name" {
+  type        = string
+  description = "Existing AWS key pair name"
+}
+
+variable "bastion_instance_type" {
+  type    = string
+  default = "t3.micro"
+}
+
+variable "app_instance_type" {
+  type    = string
+  default = "t3.micro"
+}
+

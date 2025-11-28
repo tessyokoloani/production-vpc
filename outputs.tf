@@ -1,29 +1,25 @@
 output "vpc_id" {
-  description = "VPC ID"
-  value       = aws_vpc.this.id
+  value = aws_vpc.main.id
 }
 
 output "public_subnet_id" {
-  description = "Public subnet ID"
-  value       = aws_subnet.public.id
+  value = aws_subnet.public_subnet_1.id
 }
 
 output "private_subnet_id" {
-  description = "Private subnet ID"
-  value       = aws_subnet.private.id
+  value = aws_subnet.private_subnet_1.id
 }
 
-output "igw_id" {
-  description = "Internet Gateway ID"
-  value       = aws_internet_gateway.igw.id
+output "bastion_public_ip" {
+  value = aws_instance.bastion.public_ip
 }
 
-output "nat_gateway_id" {
-  description = "NAT Gateway ID"
-  value       = aws_nat_gateway.nat.id
+output "app_private_ip" {
+  value = aws_instance.app.private_ip
 }
 
-output "nat_eip" {
-  description = "EIP assigned to NAT"
+output "nat_public_ip" {
+  description = "Public Elastic IP attached to NAT Gateway"
   value       = aws_eip.nat_eip.public_ip
 }
+
